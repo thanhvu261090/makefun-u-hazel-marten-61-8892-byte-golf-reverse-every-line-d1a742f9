@@ -25,6 +25,16 @@ printf 'abc\nde\n' | node main.ts
 # ed
 ```
 
+## Why 100 bytes
+
+Every byte is load-bearing: reading fd 0 avoids naming a path, the
+`[^\n]+` match makes `\n` the only separator (so `\r` and U+2028 stay
+ordinary content, exactly as specified), and spreading into code points
+keeps astral characters intact where a UTF-16-unit reversal would tear
+surrogate pairs apart. The template-literal spelling of the UTF-8
+coercion costs the same five characters, so the explicit `''+` form
+stays for clarity at no extra size.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
